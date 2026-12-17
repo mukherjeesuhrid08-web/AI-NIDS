@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+database/nids.db
+dataset/*.csv
+reports/*.csv
+.env
+venv312/
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.log

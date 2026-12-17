@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AI-NIDS{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">N</div><span>AI-NIDS</span></div>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if page=='dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('traffic') }}" class="{{ 'active' if page=='traffic' }}">Traffic monitoring</a>
+      <a href="{{ url_for('detection_page') }}" class="{{ 'active' if page=='detection' }}">AI threat detection</a>
+      <a href="{{ url_for('alerts') }}" class="{{ 'active' if page=='alerts' }}">Security alerts</a>
+      <a href="{{ url_for('website_scanner_page') }}" class="{{ 'active' if page=='website_scanner' }}">Website Scanner</a>
+      <a href="{{ url_for('reports') }}" class="{{ 'active' if page=='reports' }}">Reports</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if page=='about' }}">About project</a>
+    </nav>
+    <div class="user">{{ session.user }} · <a href="{{ url_for('logout') }}">Log out</a></div>
+  </aside>
+  <main class="main">{% block content %}{% endblock %}</main>
+</div>
+<script>
+function badge(text){return '<span class="badge b-'+String(text).toLowerCase()+'">'+text+'</span>';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

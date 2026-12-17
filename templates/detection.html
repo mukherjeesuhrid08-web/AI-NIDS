@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}AI detection · AI-NIDS{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>AI threat detection</h1><p class="sub">Test a single traffic record against the trained Random Forest model</p></div></div>
+{% if not trained %}
+<div class="notice err">The model is not trained yet, so no predictions are available. Run <code>python ml/train_model.py</code> in the project folder, then restart the server.</div>
+{% else %}
+<div class="actions" style="margin-bottom:1rem">
+  <button class="btn ghost small" type="button" data-preset="normal">Fill normal-looking example</button>
+  <button class="btn ghost small" type="button" data-preset="scan">Fill port-scan-like example</button>
+  <button class="btn ghost small" type="button" data-preset="dos">Fill flood-like example</button>
+</div>
+<div class="card" style="margin-bottom:1rem">
+  <div class="form-grid" id="form">
+    <div><label for="src_ip">Source IP</label><input id="src_ip" value="192.168.1.20"></div>
+    <div><label for="dst_ip">Destination IP</label><input id="dst_ip" value="10.0.0.5"></div>
+    <div><label for="protocol">Protocol</label><select id="protocol"><option>TCP</option><option>UDP</option><option>HTTP</option></select></div>
+    {% for f in features %}<div><label for="f{{ loop.index0 }}">{{ f }}</label><input class="feat" id="f{{ loop.index0 }}" data-name="{{ f }}" type="number" step="any" value="0"></div>{% endfor %}
+  </div>
+  <p><button class="btn" id="predictBtn">Analyze traffic</button></p>
+</div>
+<div id="result"></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/detection.js') }}"></script>{% endblock %}

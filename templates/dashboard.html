@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · AI-NIDS{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div><h1>Dashboard</h1><p class="sub">Overview of analyzed network traffic</p></div>
+  <div class="actions"><button class="btn ghost" id="demoBtn">Load demo data</button></div>
+</div>
+<div id="notice"></div>
+<div class="grid cols-4" style="margin-bottom:1rem">
+  <div class="card stat blue"><div class="label">Total connections</div><div class="value" id="total">–</div></div>
+  <div class="card stat red"><div class="label">Detected attacks</div><div class="value" id="attacks">–</div></div>
+  <div class="card stat green"><div class="label">Normal traffic</div><div class="value" id="normalPct">–</div></div>
+  <div class="card stat amber"><div class="label">Suspicious traffic</div><div class="value" id="susPct">–</div></div>
+</div>
+<div class="grid cols-2" style="margin-bottom:1rem">
+  <div class="card"><h2>Network traffic by hour</h2><div class="chart-box"><canvas id="timeChart"></canvas></div></div>
+  <div class="card"><h2>Attack distribution</h2><div class="chart-box"><canvas id="distChart"></canvas></div></div>
+</div>
+<div class="grid cols-2">
+  <div class="card"><h2>Recent security alerts</h2>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Source IP</th><th>Type</th><th>Severity</th><th>Time</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+  <div class="card"><h2>System status</h2>
+    <p><span class="dot" id="modelDot"></span><span id="modelText">Checking model…</span></p>
+    <p><span class="dot"></span>Database connected</p>
+    <p class="sub" id="sourceText"></p>
+    <p class="sub">This dashboard shows stored analysis results. Sample flows are synthetic and labelled as demo or replay data. Nothing here is captured from a live network.</p></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

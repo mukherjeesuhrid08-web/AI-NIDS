@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}About · AI-NIDS{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>About this project</h1></div></div>
+<div class="grid cols-2">
+  <div class="card"><h2>Overview</h2><p>AI-NIDS analyzes network flow records with a machine learning model, flags suspicious traffic, scores its risk, and raises security alerts that an analyst can review and resolve.</p>
+    <h2>Objectives</h2><ul><li>Classify traffic as Normal or Suspicious</li><li>Name the likely attack category the dataset supports</li><li>Store results and alerts in a database</li><li>Present everything in a SOC-style dashboard</li></ul></div>
+  <div class="card"><h2>Technologies</h2><p>HTML, CSS, JavaScript, Chart.js · Python, Flask · SQLite · Pandas, scikit-learn, Joblib</p>
+    <h2>Machine learning approach</h2><p>A Random Forest builds many decision trees on flow features such as duration, packet counts, byte rates and TCP flag counts, then votes. The risk score is 100 minus the model's probability that a flow is benign. Data is cleaned, de-duplicated and split into train and test sets before training, and class weights balance rare attacks.</p></div>
+  <div class="card"><h2>Limits</h2><p>The bundled sample flows are synthetic. Real detection needs a model trained on CIC-IDS2017 and flow features extracted from real traffic in an authorized environment.</p></div>
+  <div class="card"><h2>Future improvements</h2><ul><li>Upload CIC-IDS2017 CSV files for batch analysis</li><li>PCAP parsing and live capture in an isolated lab</li><li>Anomaly detection with Isolation Forest</li><li>Multiple user roles</li></ul></div>
+</div>
+{% endblock %}

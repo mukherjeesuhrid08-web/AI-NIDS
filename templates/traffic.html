@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Traffic · AI-NIDS{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div><h1>Network traffic monitoring</h1><p class="sub">Flows analyzed by the Random Forest model</p></div>
+  <button class="btn green" id="startBtn">Start monitoring</button>
+</div>
+<div class="notice">Start monitoring replays <strong>synthetic sample flows</strong> through the model every 5 seconds. This is a simulation, not live network capture.</div>
+<div id="notice"></div>
+<div class="filters">
+  <input id="q" placeholder="Search by IP address" aria-label="Search by IP address">
+  <select id="protocol" aria-label="Protocol"><option value="">All protocols</option><option>TCP</option><option>UDP</option><option>HTTP</option></select>
+  <select id="status" aria-label="Status"><option value="">All status</option><option>Normal</option><option>Suspicious</option></select>
+</div>
+<div class="card table-wrap"><table>
+  <thead><tr><th>Source IP</th><th>Destination IP</th><th>Protocol</th><th>Port</th><th>Packet size (B)</th><th>Time</th><th>Status</th><th>Risk</th><th>Source</th></tr></thead>
+  <tbody id="rows"></tbody></table></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/traffic.js') }}"></script>{% endblock %}

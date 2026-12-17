@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ 'Create administrator' if setup else 'Sign in' }} · AI-NIDS</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="login-wrap">
+  <form class="card login-card" method="post">
+    <div class="brand"><div class="logo">N</div><span>AI-NIDS</span></div>
+    <h1>{{ 'Create the administrator account' if setup else 'Sign in' }}</h1>
+    <p class="sub" style="margin-bottom:1rem">{{ 'First run: choose the credentials you will use to log in.' if setup else 'AI-Powered Network Intrusion Detection System' }}</p>
+    {% if error %}<div class="notice err">{{ error }}</div>{% endif %}
+    <div class="field"><label for="username">Username</label><input id="username" name="username" required autofocus></div>
+    <div class="field"><label for="password">Password{{ ' (8+ characters)' if setup }}</label><input id="password" name="password" type="password" required></div>
+    <button class="btn" style="width:100%">{{ 'Create account' if setup else 'Sign in' }}</button>
+  </form>
+</div>
+</body>
+</html>

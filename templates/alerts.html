@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Alerts · AI-NIDS{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>Security alerts</h1><p class="sub">Created automatically when the model flags a flow as suspicious</p></div></div>
+<div class="filters">
+  <input id="q" placeholder="Search IP or attack type" aria-label="Search alerts">
+  <select id="severity" aria-label="Severity"><option value="">All severities</option><option>Low</option><option>Medium</option><option>High</option></select>
+  <select id="status" aria-label="Status"><option value="">All status</option><option>New</option><option>Resolved</option></select>
+</div>
+<div class="card table-wrap"><table>
+  <thead><tr><th>ID</th><th>Source IP</th><th>Attack type</th><th>Severity</th><th>Detected</th><th>Status</th><th></th></tr></thead>
+  <tbody id="rows"></tbody></table></div>
+<div class="modal" id="modal"><div class="card"><h2>Alert details</h2><dl id="detail"></dl>
+  <p class="sub" style="margin-top:1rem">A prediction is a model estimate. Review the traffic before treating it as a confirmed attack.</p>
+  <button class="btn ghost" id="closeModal">Close</button></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>{% endblock %}

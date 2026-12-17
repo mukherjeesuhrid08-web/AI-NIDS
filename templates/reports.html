@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Reports · AI-NIDS{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>Reports</h1><p class="sub">Summary of stored analysis results</p></div>
+  <a class="btn" href="{{ url_for('download_report') }}">Download CSV report</a></div>
+<div class="grid cols-4" style="margin-bottom:1rem">
+  <div class="card stat blue"><div class="label">Traffic analyzed</div><div class="value">{{ stats.total }}</div></div>
+  <div class="card stat red"><div class="label">Suspicious connections</div><div class="value">{{ stats.suspicious }}</div></div>
+  <div class="card stat green"><div class="label">Normal</div><div class="value">{{ stats.normal_pct }}%</div></div>
+  <div class="card stat amber"><div class="label">Suspicious</div><div class="value">{{ stats.suspicious_pct }}%</div></div>
+</div>
+<div class="grid cols-2" style="margin-bottom:1rem">
+  <div class="card"><h2>Attack distribution</h2>
+    {% if dist %}<table><tbody>{% for d in dist %}<tr><td>{{ d.attack_type }}</td><td>{{ d.n }}</td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="empty">No alerts yet.</p>{% endif %}</div>
+  <div class="card"><h2>Model performance</h2>
+    {% if metrics %}
+    <p class="sub">Dataset: {{ metrics.dataset }}<br>Evaluated on {{ metrics.test_rows }} held-out test rows.</p>
+    <dl><dt>Accuracy</dt><dd>{{ metrics.accuracy }}</dd><dt>Precision</dt><dd>{{ metrics.precision }}</dd>
+    <dt>Recall</dt><dd>{{ metrics.recall }}</dd><dt>F1-score</dt><dd>{{ metrics.f1 }}</dd></dl>
+    <p class="sub" style="margin-top:.8rem">Confusion matrix (rows = actual, columns = predicted, order: {{ metrics.labels|join(', ') }})</p>
+    <table><tbody>{% for row in metrics.confusion_matrix %}<tr>{% for c in row %}<td class="mono">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+    {% if 'Synthetic' in metrics.dataset %}<div class="notice" style="margin-top:.8rem">These scores come from easy-to-separate synthetic data, so they are not evidence of real-world accuracy. Train on CIC-IDS2017 for meaningful results.</div>{% endif %}
+    {% else %}<p class="empty">Model not trained yet. Run <code>python ml/train_model.py</code>.</p>{% endif %}</div>
+</div>
+<div class="card"><h2>Recent incidents</h2>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Source IP</th><th>Type</th><th>Severity</th><th>Time</th><th>Status</th></tr></thead><tbody>
+  {% for a in recent %}<tr><td>{{ a.id }}</td><td class="mono">{{ a.src_ip }}</td><td>{{ a.attack_type }}</td><td><span class="badge b-{{ a.severity|lower }}">{{ a.severity }}</span></td><td>{{ a.detected_at }}</td><td><span class="badge b-{{ a.status|lower }}">{{ a.status }}</span></td></tr>
+  {% else %}<tr><td colspan="6" class="empty">No incidents yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
