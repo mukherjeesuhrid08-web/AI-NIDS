@@ -18,7 +18,7 @@
       <a href="{{ url_for('alerts') }}" class="{{ 'active' if page=='alerts' }}">Security alerts</a>
       <a href="{{ url_for('website_scanner_page') }}" class="{{ 'active' if page=='website_scanner' }}">Website Scanner</a>
       <a href="{{ url_for('reports') }}" class="{{ 'active' if page=='reports' }}">Reports</a>
-      <a href="{{ url_for('about') }}" class="{{ 'active' if page=='about' }}">About project</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if page=='about' }}">About Project</a>
     </nav>
     <div class="user">{{ session.user }} · <a href="{{ url_for('logout') }}">Log out</a></div>
   </aside>

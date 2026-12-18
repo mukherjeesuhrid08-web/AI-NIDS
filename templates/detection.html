@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}AI detection · AI-NIDS{% endblock %}
 {% block content %}
-<div class="topbar"><div><h1>AI threat detection</h1><p class="sub">Test a single traffic record against the trained Random Forest model</p></div></div>
+<div class="topbar"><div><h1>AI threat detection</h1><p class="sub">Test a single traffic record against the trained Random Forest model-Kata</p></div></div>
 {% if not trained %}
 <div class="notice err">The model is not trained yet, so no predictions are available. Run <code>python ml/train_model.py</code> in the project folder, then restart the server.</div>
 {% else %}
@@ -17,7 +17,7 @@
     <div><label for="protocol">Protocol</label><select id="protocol"><option>TCP</option><option>UDP</option><option>HTTP</option></select></div>
     {% for f in features %}<div><label for="f{{ loop.index0 }}">{{ f }}</label><input class="feat" id="f{{ loop.index0 }}" data-name="{{ f }}" type="number" step="any" value="0"></div>{% endfor %}
   </div>
-  <p><button class="btn" id="predictBtn">Analyze traffic</button></p>
+  <p><button class="btn" id="predictBtn">Analyze Traffic</button></p>
 </div>
 <div id="result"></div>
 {% endif %}
